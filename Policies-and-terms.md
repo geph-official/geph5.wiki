@@ -4,7 +4,7 @@ By using or paying for Gephyra OÜ's Geph service, you agree to these terms. Any
 
 ## The service
 
-Geph uses a custom open-source architecture to tunnel traffic through a variety of recognition-resistant protocols in order to circumvent Internet censorship systems, such as China's "Great Firewall". It also protects personal information with the use of encryption and masks user metadata by hiding the user's IP address and replacing it with one of ours.
+Geph uses a custom open-source architecture to tunnel traffic through a variety of recognition-resistant protocols in order to protect users' freedom on the internet. It also protects personal information with the use of encryption and masks user metadata by hiding the user's IP address and replacing it with one of ours.
 
 To protect ourselves, our customers, and the quality of our service, we block the following TCP ports:
 
@@ -23,23 +23,23 @@ We do not modify, redirect, or inject data into users' traffic.
 
 ## Applicable laws
 
-The terms shall be construed in accordance with and governed by the substantive laws of the Republic of Estonia. 
+The terms shall be construed in accordance with and governed by the substantive laws of the Republic of Estonia.
 
 ## Customer support
 
 We offer official customer support only via email to contact@geph.io
 
-----------
+---
 
 # Non-cooperation policy
 
-We will never disclose to any third party any non-public information on our users, unless legally compelled to under the laws of the Republic of Estonia. Any such legal requests will be documented in as much detail as legally possible. 
+We will never disclose to any third party any non-public information on our users, unless legally compelled to under the laws of the Republic of Estonia. Any such legal requests will be documented in as much detail as legally possible.
 
-**As of November 1, 2020, no such requests have ever been received.**
+**As of May 1 2024, no such requests have ever been received.**
 
 We will not in any circumstance allow third parties direct "backdoor" access to our servers. We commit to moving to a different jurisdiction if compulsory backdoor access ever becomes possible in the Republic of Estonia.
 
-----------
+---
 
 # No-logging policy
 
@@ -51,39 +51,28 @@ The only two types of user data we store persistently are authentication credent
 
 ### Authentication credentials
 
-For every user, we store a username, a `Argon2` hardened password hash, and the time at which the user was created. For example:
+For every user, we store a username, a `Argon2` hardened password hash, the time at which the user was created, and the time at which the user last logged in. For example:
 
 ```
- id | username | pwdhash |        createtime         
-----+----------+---------+---------------------------
- 51 | pwtest   | $arg... | 2018-06-29 12:34:28.72295
+ id | username | pwdhash |        createtime          |        last_login
+----+----------+---------+----------------------------+----------------------------
+ 51 | pwtest   | $arg... | 2019-12-29 12:34:28.72295  |  2022-12-23 17:58:30.9346
 ```
 
 ### Payment processing
 
-We use Paymentwall to process Alipay payments, and Stripe for all other payments. The following is what we store on our systems; please see the privacy policies of Stripe and Paymentwall for how they deal with your data.
-
-#### Subscriptions
-
-For each active subscription, we associate a username with an opaque Stripe subscription ID:
-
-```
- username | subscription 
-----------+--------------
- pwtest   | .........
-```
+We use Stripe for card payments, ChangeNOW for cryptocurrency payments, and various 3rd-party providers for Alipay and Wechat payments. The following is what we store on our systems; please see the privacy policies of Stripe and ChangeNOW for how they deal with your data.
 
 #### Transaction history
 
-We store a list of all payment activity per user, which does not contain any information about the user's payment method:
+We store a list of all payment activity per user:
 
 ```
- invoiceid |     createtime      | paid | amount | currency |  id  | plan |     planexpiry      
------------+---------------------+------+--------+----------+------+------+---------------------
-        74 | 2018-07-17 12:07:18 | t    |    500 | EUR      |    3 | plus | 2018-08-16 22:37:18
+ invoice_id | days | amount |      created_at     |        paid_at      | user_id | pay_method | metadata
+------------+------+--------+---------------------+---------------------+---------+------------+-------------
+         74 |   30 |    500 | 2022-07-17 12:07:18 | 2022-07-17 12:10:18 |     3   |    stripe  |    Plus
 ```
-
-## What we NEVER store
+## What we **NEVER** store
 
 We never log any of the following information:
 
@@ -94,3 +83,5 @@ We never log any of the following information:
 - Connection statistics
 
 - IP addresses
+
+We *do* gather and store aggregate statistics, which is publicly viewable at https://is.gd/gephdash
