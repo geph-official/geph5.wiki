@@ -101,5 +101,3 @@ We never log any of the following information:
 - IP addresses
 
 We *do* gather and store aggregate statistics, which is publicly viewable at https://is.gd/gephdash
-
-## Service
