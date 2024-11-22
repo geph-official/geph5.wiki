@@ -29,6 +29,22 @@ The terms shall be construed in accordance with and governed by the substantive 
 
 We offer official customer support only via email to support@geph.io
 
+## Censorship monitoring & downtime compensation
+
+We continually monitor our systems for signs of censorship from the following censoring authorities:
+
+- China Unicom
+- China Telecom
+- China Mobile
+- Telecommunication Company of Iran
+
+At the end of every month, **we will fully compensate all paid users for any time that Geph is blocked by any censoring authority** listed above. More specifically, if Geph was blocked for a fraction _f_ within a month, we extend their subscriptions by 30*f* days for free. 
+
+We are committed to monitoring any state-sponsored Internet censorship systems with a sufficient level of sophistication to possibly interfere with Geph's operation. Please contact us at support@geph.io if you know of other systems we should monitor.
+
+## Refund policy
+We support refunds for payments made with credit card or Paypal within 7 days of purchase. At this time, we unfortunately cannot refund payments made via Alipay, Wechat, or cryptocurrency.
+
 ---
 
 # Non-cooperation policy
@@ -85,3 +101,5 @@ We never log any of the following information:
 - IP addresses
 
 We *do* gather and store aggregate statistics, which is publicly viewable at https://is.gd/gephdash
+
+## Service
