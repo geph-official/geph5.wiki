@@ -18,7 +18,7 @@ The two pillars of Geph's robust censorship resistance are:
 
 - An extremely resistant **bootstrapping protocol** that allows clients and binders to communicate in an effectively unblockable, but costly and slow manner. Through this bootstrapping protocol, clients obtain information about bridges, and replace them if any become blocked.
 
-- A state-of-the-art **obfuscated bridge protocol** that makes it very difficult for censors to detect bridges. This protocol uses a ScrambleSuit-style probing-resistant handshake with with features such as roaming and performance-based bridge selection.
+- A state-of-the-art **obfuscated bridge protocol** that makes it very difficult for censors to detect bridges. This protocol uses a ScrambleSuit-style probing-resistant handshake with with features such as performance-based bridge selection.
 
 ## Bootstrapping
 
