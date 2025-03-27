@@ -2,7 +2,7 @@
 
 ## Overview
 
-Geph is ultimately a *two-layer onion routing network*, comparable to three-layer systems such as Tor and I2P. Unlike Tor and I2P, however, Geph is optimized for confidentiality, performance, and censorship circumvention rather than anonymity against strong network adversaries. It is also a centrally curated network rather than a peer-to-peer permissionless one like Tor.
+Geph is ultimately a *two-layer onion routing network*, comparable to three-layer systems such as Tor and I2P. Unlike Tor and I2P, however, Geph is optimized for confidentiality, performance, and censorship circumvention rather than anonymity against strong network adversaries. It is also a centrally curated network rather than a semi-permissionless one like Tor.
 
 There are four different roles in the Geph network:
 
@@ -24,7 +24,7 @@ The two pillars of Geph's robust censorship resistance are:
 
 When a Geph client starts, the first thing it does is go through bootstrapping. We use domain fronting via multiple CDN providers, plus Amazon Lambda, to provide unblockable access to our binder.
 
-The binder issues tickets to the client using a blind-signature scheme. Clients then use these tickets to authenticate to the binder again, obtaining a list of bridge descriptors. Finally, the client connects to an exit through the bridges and authenticates with tickets.
+The broker issues tickets to the client using a blind-signature scheme. Clients then use these tickets to authenticate to the broker again, obtaining a list of bridge descriptors. Finally, the client connects to an exit through the bridges and authenticates with tickets.
 
 ## Exits
 
@@ -34,7 +34,7 @@ Exits, however, have fixed IP addresses and do not run an obfuscated protocol. T
 
 ## Bridges and obfuscation
 
-Bridges are servers assigned to clients by the binder. Each bridge has a *bridge descriptor* consisting of an IP address and a key --- one important property of a bridge is that no adversary without the bridge descriptor can identify bridge traffic. This is accomplished by a ScrambleSuit-like probing-resistant obfuscation protocol.
+Bridges are servers assigned to clients by the broker. Each bridge has a *bridge descriptor* consisting of an IP address and a key --- one important property of a bridge is that no adversary without the bridge descriptor can identify bridge traffic. This is accomplished by a ScrambleSuit-like probing-resistant obfuscation protocol.
 
 Thus, as long as no bridge descriptors fall into the hands of adversaries, bridges will not be blocked. This is accomplished by the binder giving different sets of bridges to different users, and rapidly assigning new bridges to replace old ones. 
 
