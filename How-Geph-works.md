@@ -40,10 +40,10 @@ Thus, as long as no bridge descriptors fall into the hands of adversaries, bridg
 
 ## Design FAQ
 
-1. *Why use a two-layer system rather than straight proxying?* We don't directly create and assign single-layer proxies because that would force us to use providers that are both secure and have good network connections to e.g. China, which severely limits our choices. A separation of bridge and exit allows us to find the fastest bridges and safest exits.
+1. *Why use a two-layer system rather than straight proxying?* Countries like China and Iran often have inconsistent international network performance in addition to censorship. This means that a single-layer design would force us to find providers that are both secure and have good performance, which severely limits our choices. A separation of bridge and exit allows us to combine bridges with good connectivity to censored countries with exits from the trusted and secure providers.
 
 3. *How does this compare to Shadowsocks and other systems?* First of all, Geph uses a state-of-the-art obfuscation protocol better designed than ad-hoc tools like Shadowsocks, which is vulnerable to [replay attacks and active probing attacks](https://gfw.report/blog/gfw_shadowsocks/). We also choose randomized obfuscation over protocol imitation (used in V2Ray, StegoTorus, etc). Our position is that imitation is a fundamentally flawed circumvention tactic, as convincingly argued by [Houmansadr et al](https://ieeexplore.ieee.org/iel7/6547086/6547088/06547102.pdf).
 
-4. *Can Geph be deployed outside the main network owned by Gephyra OÜ?* Geph can indeed be deployed on any infrastructure, although setting up the binder, exits, bridges, etc may be quite complex. We recommend a single-node, ShadowSocks-like deployment for private usage.
+4. *Can Geph be deployed outside the main network owned by Gephyra OÜ?* Geph can indeed be deployed on any infrastructure, although setting up the broker, exits, bridges, etc may be quite complex. We recommend a single-node, ShadowSocks-like deployment for private usage.
 
 
