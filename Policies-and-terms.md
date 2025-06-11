@@ -51,7 +51,7 @@ We support refunds for payments made with credit card or Paypal within 7 days of
 
 We will never disclose to any third party any non-public information on our users, unless legally compelled to under the laws of the Republic of Estonia. Any such legal requests will be documented in as much detail as legally possible.
 
-**As of May 1 2024, no such requests have ever been received.**
+**As of June 1 2025, no such requests have ever been received.**
 
 We will not in any circumstance allow third parties direct "backdoor" access to our servers. We commit to moving to a different jurisdiction if compulsory backdoor access ever becomes possible in the Republic of Estonia.
 
@@ -67,17 +67,17 @@ The only two types of user data we store persistently are authentication credent
 
 ### Authentication credentials
 
-For every user, we store a username, a `Argon2` hardened password hash, the time at which the user was created, and the time at which the user last logged in. For example:
+For every user, we store a randomly generated secret number (the user secret), the time at which the user was created, and the time at which the user last logged in. For example:
 
 ```
- id | username | pwdhash |        createtime          |        last_login
-----+----------+---------+----------------------------+----------------------------
- 51 | pwtest   | $arg... | 2019-12-29 12:34:28.72295  |  2022-12-23 17:58:30.9346
+ id | secret       |        createtime          |        last_login
+----+--------------+---------+----------------------------+----------------------------
+ 51 | 124987198573 | 2019-12-29 12:34:28.72295  |  2022-12-23 17:58:30.9346
 ```
 
 ### Payment processing
 
-We use Stripe for card payments, ChangeNOW for cryptocurrency payments, and various 3rd-party providers for Alipay and Wechat payments. The following is what we store on our systems; please see the privacy policies of Stripe and ChangeNOW for how they deal with your data.
+We use Stripe for card payments, ChangeNOW for cryptocurrency payments, Apple in-app payments for iOS, and various 3rd-party providers for Alipay and Wechat payments. The following is what we store on our systems; please see the privacy policies of Stripe and ChangeNOW for how they deal with your data.
 
 #### Transaction history
 
